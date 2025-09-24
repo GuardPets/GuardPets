@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guard Pets</title>
+    <link rel="icon" href="Pets_Guard_logo-removebg-preview (1).png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@400;600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base responsiva e correções de overflow */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; }
+        img, video { max-width: 100%; height: auto; }
+
+        /* Variáveis CSS para modo claro/escuro */
+        :root {
+            --bg-color: #fefefe;
+            --text-color: #333;
+            --header-bg: #3d2e16;
+            --header-text: white;
+            --section-bg: #f8f8f8;
+            --sobre-bg: #2a1f10;
+            --sobre-text: white;
+            --action-box-bg: #fff;
+            --action-box-text: #3d2e16;
+            --action-box-p: #666;
+            --contato-bg: #f0f0f0;
+            --contato-text: #3d2e16;
+            --contato-p: #555;
+            --footer-bg: #2a1f10;
+            --btn-bg: #3d2e16;
+            --btn-hover: #5a3e1c;
+            --banner-gradient: radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(0,0,0,0.45) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25) 45%, rgba(0,0,0,0.55));
+        }
+
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #f0f0f0;
+            --header-bg: #121212;
+            --header-text: #f0f0f0;
+            --section-bg: #2a2a2a;
+            --sobre-bg: #121212;
+            --sobre-text: #f0f0f0;
+            --action-box-bg: #333;
+            --action-box-text: #f0f0f0;
+            --action-box-p: #ccc;
+            --contato-bg: #2a2a2a;
+            --contato-text: #f0f0f0;
+            --contato-p: #ccc;
+            --footer-bg: #121212;
+            --btn-bg: #444;
+            --btn-hover: #666;
+            --banner-gradient: radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(0,0,0,0.7) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.8));
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            position: relative;
+            z-index: 100;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        header img {
+            height: 40px;
+        }
+        
+        nav a {
+            color: var(--header-text);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #d9ba7a;
+        }
+        
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--header-text);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* Menu hambúrguer responsivo */
+        nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            width: 40px;
+            height: 32px;
+            position: relative;
+        }
+        
+        .menu-toggle span {
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            height: 3px;
+            background: var(--header-text);
+            border-radius: 2px;
+            transition: transform 0.3s ease, top 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .menu-toggle span:nth-child(1) { top: 8px; }
+        .menu-toggle span:nth-child(2) { top: 15px; }
+        .menu-toggle span:nth-child(3) { top: 22px; }
+        
+        .menu-toggle.open span:nth-child(1) { top: 15px; transform: rotate(45deg); }
+        .menu-toggle.open span:nth-child(2) { opacity: 0; }
+        .menu-toggle.open span:nth-child(3) { top: 15px; transform: rotate(-45deg); }
+
+        @media (max-width: 768px) {
+            header { position: relative; }
+            .menu-toggle { display: inline-block; }
+            nav {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background-color: var(--header-bg);
+                display: flex;
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                width: 75%;
+                max-width: 320px;
+                transform: translateX(110%);
+                transition: transform 0.3s ease;
+                box-shadow: -6px 0 12px rgba(0,0,0,0.2);
+                z-index: 9999;
+            }
+            
+            nav a {
+                padding: 10px 0;
+                font-size: 1.1rem;
+            }
+            
+            nav[data-visible="true"] { transform: translateX(0); }
+            
+            .theme-toggle {
+                margin-left: 0;
+                margin-top: 10px;
+                align-self: center;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .menu-toggle { display: none; }
+            nav { position: static; transform: none !important; box-shadow: none; }
+        }
+        
+        .banner-container {
+            position: relative;
+            width: 100%;
+            height: 650px;
+            overflow: hidden;
+        }
+        
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            isolation: isolate;
+            background-image:
+                var(--banner-gradient),
+                url('Canil2.png');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 4px 14px rgba(0,0,0,0.55);
+        }
+        
+        @media (max-width: 768px) {
+            .banner-container, .banner {
+                height: 85vh;
+                min-height: 500px;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .banner { background-attachment: fixed; }
+        }
+        
+        .banner-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 0 20px;
+            z-index: 10;
+        }
+        
+        .banner-tagline {
+            font-family: 'Merriweather Sans', 'Times New Roman', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: #d9ba7a;
+        }
+        
+        .banner-heading {
+            font-family: 'Merriweather Sans', 'Times New Roman', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        
+        .banner-heading span {
+            color: #ffcc5c;
+            text-shadow: 0 0 10px rgba(255, 204, 92, 0.4);
+        }
+        
+        .banner-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .banner-btn {
+            display: inline-block;
+            background: linear-gradient(to right, #d9ba7a, #ffcc5c);
+            color: #3d2e16;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .banner-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #ffcc5c, #ffd893);
+        }
+        
+        .banner-pawprints {
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            gap: 20px;
+            opacity: 0.7;
+        }
+        
+        .pawprint {
+            width: 40px;
+            height: 40px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d9ba7a'%3E%3Cpath d='M12 2a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3zm-7 6a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3zm14 0a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3zm-7 5a3 3 0 0 0-3 3c0 1.03 1 2.5 3 4.5 2-2 3-3.47 3-4.5a3 3 0 0 0-3-3z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            animation: bounce 2s infinite;
+        }
+        
+        .pawprint:nth-child(2) { animation-delay: 0.3s; }
+        .pawprint:nth-child(3) { animation-delay: 0.6s; }
+        .pawprint:nth-child(4) { animation-delay: 0.9s; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Restante do CSS mantido com pequenas melhorias */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 20px;
+            background-color: var(--section-bg);
+            transition: background-color 0.3s;
+        }
+        
+        .action-box {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            background-color: var(--action-box-bg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+        }
+        
+        .action-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .action-box img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .action-box h3 {
+            margin: 20px 0 10px;
+            font-family: 'Merriweather Sans', sans-serif;
+            font-size: 1.5rem;
+            color: var(--action-box-text);
+            transition: color 0.3s;
+        }
+        
+        .action-box p {
+            padding: 0 20px;
+            color: var(--action-box-p);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        
+        .action-box button {
+            background-color: var(--btn-bg);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .action-box button:hover {
+            background-color: var(--btn-hover);
+        }
+        
+        .sobre {
+            background-color: var(--sobre-bg);
+            color: var(--sobre-text);
+            padding: 70px 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .sobre-texto {
+            flex: 1 1 300px;
+            padding-right: 20px;
+            text-align: left;
+        }
+        
+        .sobre-texto h2 {
+            font-family: 'Merriweather Sans', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #d9ba7a;
+        }
+        
+        .sobre img {
+            max-width: 400px;
+            border-radius: 10px;
+            width: 100%;
+            height: auto;
+            filter: brightness(0.9);
+        }
+        
+        .contato {
+            padding: 70px 20px;
+            text-align: center;
+            background-color: var(--contato-bg);
+            transition: background-color 0.3s;
+        }
+        
+        .contato h2 {
+            margin-bottom: 20px;
+            font-family: 'Merriweather Sans', sans-serif;
+            color: var(--contato-text);
+            font-size: 2.2rem;
+            transition: color 0.3s;
+        }
+        
+        .contato p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: var(--contato-p);
+            transition: color 0.3s;
+        }
+        
+        .contato a button {
+            background-color: var(--btn-bg);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        
+        .contato a button:hover {
+            background-color: var(--btn-hover);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 1rem;
+            color: #fff;
+            background-color: var(--footer-bg);
+            transition: background-color 0.3s;
+        }
+        
+        footer a img {
+            width: 28px;
+            height: auto;
+            margin: 0 8px;
+            transition: transform 0.3s;
+            filter: brightness(0) invert(1);
+        }
+        
+        footer a:hover img {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+<header>
+    <img src="Pets_Guard_logo-removebg-preview (1).png" alt="Guard Pets Logo">
+    <button class="menu-toggle" aria-label="Abrir menu" aria-controls="primary-navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-navigation" data-visible="false">
+        <a href="#sobre-nos">Sobre Nós</a>
+        <a target="_blank" href="PATROCINADOR.png">Parceiros</a>
+        <a target="_blank" href="https://criar.vakinha.com.br/?utm_source=google&utm_medium=cpc&utm_campaign=Vakinha_google_conversao_search_fundo_11_always-on_institucional_home-cpc&utm_content=183364538081&utm_term=vakinha%20online&gad_source=1&gad_campaignid=22579434424&gclid=CjwKCAjw6ZTCBhBOEiwAqfwJd5gi8x-lrPkWo1a6sOI7wmz-rwJ8GAxX6XUJ1vE-FCScBiH9OJET2hoCuJ8QAvD_BwE">Apoie</a>
+        <button class="theme-toggle" aria-label="Alternar modo claro/escuro">🌙</button>
+    </nav>
+</header>
+
+<!-- BANNER MELHORADO -->
+<div class="banner-container">
+    <div class="banner">
+        <div class="banner-content">
+            <div class="banner-tagline">Proteção & Cuidado Animal</div>
+            <h1 class="banner-heading">TODAS AS <span>VIDAS</span> IMPORTAM!</h1>
+            <p class="banner-text">Junte-se a nós na missão de proteger, cuidar e encontrar lares amorosos para animais necessitados. Cada gesto de caridade faz a diferença.</p>
+            <a href="#sobre-nos" class="banner-btn">Conheça Nossa Missão</a>
+        </div>
+        <div class="banner-pawprints">
+            <div class="pawprint"></div>
+            <div class="pawprint"></div>
+            <div class="pawprint"></div>
+            <div class="pawprint"></div>
+        </div>
+    </div>
+</div>
+
+<section class="actions">
+    <div class="action-box">
+        <img src="Castração.jpg" alt="Castração">
+        <h3>Castração!</h3>
+        <p>Marque uma consulta para castração.</p>
+        <a target="_blank" href="formulario.html"><button>Saiba mais</button></a>
+    </div>
+    <div class="action-box">
+        <img src="Adoção.jpg" alt="Adoção">
+        <h3>Quero Adotar!</h3>
+        <p>Encontre o pet ideal para sua família.</p>
+        <a target="_blank" href="adocao.html"><button>Saiba mais</button></a>
+    </div>
+    <div class="action-box">
+        <img src="Denuncia.jpg" alt="Doação">
+        <h3>Denuncie Maus-Tratos!</h3>
+        <p>Ajude a identificar e salvar animais em risco.</p>
+        <a target="_blank" href="index2.html">
+            <button class="btn-denuncia">Denunciar agora</button>
+        </a>
+    </div>
+</section>
+
+<section class="sobre" id="sobre-nos">
+    <div class="sobre-texto">
+        <h2>Sobre a Guard Pets:</h2>
+        <p>Guard Pets é uma organização dedicada ao resgate, cuidado e reabilitação de animais em situação de rua e risco.</p>
+        <p>Nosso objetivo é proporcionar uma segunda chance aos animais abandonados ou que vivem em condições precárias.</p>
+        <p>Atuamos com responsabilidade e amor, contando com uma equipe de voluntários apaixonados e apoiadores solidários.</p>
+        <p>Acreditamos que toda vida importa, e trabalhamos todos os dias para garantir que cada pet tenha uma vida digna e feliz. Junte-se a nós nesta missão!</p>
+    </div>
+    <img src="Pets_Guard_logo-removebg-preview (1).png" alt="Sobre Guard Pets">
+</section>
+
+<section class="contato">
+    <h2>Entre em contato conosco</h2>
+    <p>Tem dúvidas, sugestões ou quer se voluntariar? Fale conosco!</p>
+    <a target="_blank" href="formulario2.html"><button>Ir para o Formulário</button></a>
+</section>
+
+<footer>
+    © 2025 Guard Pets - Todos os direitos reservados.
+    <a target="_blank" href="https://www.instagram.com"><img src="instagram-logo.png" alt="Instagram"></a>
+    <a target="_blank" href="https://x.com/home"><img src="twitter (1).png" alt="X/Twitter"></a>
+    <a target="_blank" href="https://www.whatsapp.com/?lang=pt_BR"><img src="whatsapp.png" alt="WhatsApp"></a>
+</footer>
+
+<script>
+    (function() {
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('primary-navigation');
+        const themeToggle = document.querySelector('.theme-toggle');
+        
+        if (!toggle || !nav || !themeToggle) return;
+
+        // Função para alternar o menu
+        function closeMenu() {
+            nav.setAttribute('data-visible', 'false');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.classList.remove('open');
+        }
+
+        toggle.addEventListener('click', () => {
+            const isVisible = nav.getAttribute('data-visible') === 'true';
+            nav.setAttribute('data-visible', String(!isVisible));
+            toggle.setAttribute('aria-expanded', String(!isVisible));
+            toggle.classList.toggle('open', !isVisible);
+        });
+
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenu();
+        });
+
+        // Função para alternar o modo claro/escuro
+        function toggleTheme() {
+            const isDarkMode = document.body.classList.toggle('dark-mode');
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            
+            // Salvar a preferência no localStorage
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // Verificar a preferência salva ou a preferência do sistema
+        function initTheme() {
+            const savedMode = localStorage.getItem('darkMode');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedMode === 'true' || (!savedMode && systemPrefersDark)) {
+                document.body.classList.add('dark-mode');
+                themeToggle.textContent = '☀️';
+            } else {
+                themeToggle.textContent = '🌙';
+            }
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        // Inicializar o tema
+        initTheme();
+    })();
+</script>
+</body>
+</html>
